@@ -1,6 +1,17 @@
-# 3D Model Anything
+# Archisign (iOS)
 
-iPhone app that scans a whole house, over as many days as you like, into bundles the three.js
+Archisign is an iPhone and iPad app for architects and designers. Each **project** (client, address, stage, notes) has:
+
+- a **site**: the scanner described below (rooms, LiDAR mesh, posed photos, 3D preview, sharing), linked by folder id (`Project.siteID`)
+- **sketches** over photos, plans or PDFs (PencilKit)
+- a **mood board** of photos, material swatches and notes
+- **client sign-off** with an on-device signature and an A4 PDF
+
+Project data lives in SwiftData (`HouseCapture/Archisign/`), ready for iCloud sync once the CloudKit capability is added. Scan data stays in files under `Documents/Houses/`, as before.
+
+## The scanner
+
+The scanner, built on 3D Model Anything's capture engine, scans a whole house, over as many days as you like, into bundles the three.js
 rebuild pipeline (`scan-to-threejs` skill) can use directly. Per room it records, on one ARSession:
 
 - **RoomPlan** (headless): labeled walls, doors, windows, openings and furniture boxes.
@@ -15,8 +26,8 @@ Requires an iPhone or iPad **with LiDAR** running iOS 17+.
 
 ```sh
 cd apps/house-capture
-xcodegen generate          # regenerates HouseCapture.xcodeproj from project.yml (after adding files)
-xcodebuild -project HouseCapture.xcodeproj -scheme HouseCapture -configuration Release \
+xcodegen generate          # regenerates Archisign.xcodeproj from project.yml (after adding files)
+xcodebuild -project Archisign.xcodeproj -scheme Archisign -configuration Release \
   -destination 'generic/platform=iOS' -derivedDataPath build -allowProvisioningUpdates build
 ```
 
