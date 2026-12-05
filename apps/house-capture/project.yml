@@ -1,6 +1,6 @@
-name: HouseCapture
+name: Archisign
 options:
-  bundleIdPrefix: com.wesbos
+  bundleIdPrefix: com.example
   deploymentTarget:
     iOS: "17.0"
   createIntermediateGroups: true
@@ -11,25 +11,26 @@ settings:
     MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "1"
 targets:
-  HouseCapture:
+  Archisign:
     type: application
     platform: iOS
+    # Capture engine at the top level of HouseCapture/, Archisign's project features in HouseCapture/Archisign/
     sources: [HouseCapture]
     settings:
       base:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        PRODUCT_BUNDLE_IDENTIFIER: com.wesbos.housecapture
+        # Placeholder: change to your own reverse-DNS id before signing
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.archisign
         TARGETED_DEVICE_FAMILY: "1,2"
         CODE_SIGN_STYLE: Automatic
     info:
       path: HouseCapture/Info.plist
       properties:
-        CFBundleDisplayName: 3D Model Anything
-        NSCameraUsageDescription: 3D Model Anything uses the camera and LiDAR scanner to measure your rooms and take reference photos.
+        CFBundleDisplayName: Archisign
+        NSCameraUsageDescription: Archisign uses the camera and LiDAR scanner to measure your rooms and take reference photos.
         # Non-LiDAR devices can import and review scans; capture is checked at runtime.
         ITSAppUsesNonExemptEncryption: false
-        HouseCapturePrivacyURL: "https://wesbos.github.io/3d-model-anything/privacy.html"
-        HouseCaptureSupportURL: "https://wesbos.github.io/3d-model-anything/support.html"
+        # Optional: add HouseCapturePrivacyURL / HouseCaptureSupportURL (https) to show links in Help & privacy
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
         UILaunchScreen: {}
